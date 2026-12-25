@@ -4,6 +4,8 @@ One Intune app that installs every program on your list. It uses winget, the app
 
 The example list has 7-Zip, Google Chrome, PowerToys, Notepad++ and VLC. Change it to what you need.
 
+Video: [Install your apps on every PC with Intune](https://youtu.be/TwSJYk0VTVA)
+
 ## What you need
 
 - Microsoft Intune, which is included in Microsoft 365 Business Premium
