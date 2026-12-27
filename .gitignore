@@ -1,0 +1,4 @@
+# Your own lists and reports never belong in the repository
+created-policies.csv
+*.xlsx
+errors.txt

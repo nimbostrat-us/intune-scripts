@@ -1,6 +1,7 @@
 # AI disclosure: This script was written with AI. Read it and test it on one PC before you use it at work.
 #Requires -Version 5.1
 #Requires -Modules Microsoft.Graph.Authentication
+
 <#
 .SYNOPSIS
 Makes one Excel workbook of the devices and software in Microsoft Intune.

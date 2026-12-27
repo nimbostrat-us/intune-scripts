@@ -2,6 +2,7 @@
 #Requires -Version 5.1
 #Requires -RunAsAdministrator
 #Requires -Modules Microsoft.Graph.Authentication
+
 <#
 .SYNOPSIS
 Takes away what Install-WeeklyReport.ps1 made: the task, the app registration, the certificate and the program folder.

@@ -1,6 +1,7 @@
 # AI disclosure: This script was written with AI. Read it and test it on one PC before you use it at work.
 #Requires -Version 5.1
 #Requires -RunAsAdministrator
+
 <#
 .SYNOPSIS
 Sets up the device and software report so that it runs every week without a sign-in.
