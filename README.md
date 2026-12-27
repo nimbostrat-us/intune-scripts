@@ -8,7 +8,10 @@ Small scripts for Microsoft Intune, each with a video that shows how it works.
 | [laptops-only](laptops-only) | Lets an app install on laptops only |
 | [device-report](device-report) | Saves a weekly Excel report of every device and app, and what's new |
 
-Video: [Install your apps on every PC with Intune](https://youtu.be/TwSJYk0VTVA)
+Videos:
+
+- [Install your apps on every PC with Intune](https://youtu.be/TwSJYk0VTVA)
+- [Get a Weekly Report of Every Device and App From Intune](https://youtu.be/c1IKxFwn_vw)
 
 Try each script on one test PC before you assign it to everyone. They come with no warranty.
 

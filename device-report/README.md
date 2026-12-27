@@ -11,6 +11,8 @@ One Excel workbook a week with every device and app that Intune knows about, and
 
 It only reads. It never changes a device, an app or a policy.
 
+Video: [Get a Weekly Report of Every Device and App From Intune](https://youtu.be/c1IKxFwn_vw), or [the Short](https://youtube.com/shorts/Hmj5xEdqL0g)
+
 A device needs attention when it hasn't checked in for 30 days, isn't compliant, isn't encrypted, or runs a Windows version whose support has ended or ends within 90 days.
 
 ## What you need
