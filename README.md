@@ -13,6 +13,7 @@ Videos:
 
 - [Install your apps on every PC with Intune](https://youtu.be/TwSJYk0VTVA)
 - [Get a Weekly Report of Every Device and App From Intune](https://youtu.be/c1IKxFwn_vw)
+- [Set Up Windows Security Policies in Intune With One Script](https://youtu.be/c4nkcbREUQc)
 
 Try each script on one test PC before you assign it to everyone. They come with no warranty.
 

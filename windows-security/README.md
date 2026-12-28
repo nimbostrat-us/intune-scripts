@@ -11,6 +11,8 @@ Makes four security policies for Windows in Microsoft Intune, from a list you ca
 
 `settings.csv` lists every setting in plain words, with a note where something could stop working.
 
+Video: [Set Up Windows Security Policies in Intune With One Script](https://youtu.be/c4nkcbREUQc), or [the Short](https://youtube.com/shorts/RDfFLsXGSOk)
+
 ## What you need
 
 - Microsoft Intune, which is included in Microsoft 365 Business Premium
