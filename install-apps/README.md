@@ -14,7 +14,7 @@ Video: [Install your apps on every PC with Intune](https://youtu.be/TwSJYk0VTVA)
 
 ## Set it up
 
-1. Edit the list in `Install-Apps.ps1`. Find each ID with `winget search <name> --source winget`. For `File`, use a file that exists only after the app is installed.
+1. Edit the list in `Install-Apps.ps1`. Find each ID with `winget search <name> --source winget`. For `File`, use a file that exists only after the app is installed for everyone. For `Own`, use the same file in a person's folder. Leave `Own` out if the app can't be installed for one person.
 2. Copy the same list into `Detect-Apps.ps1`.
 3. Put `Install-Apps.ps1` and `Uninstall-Apps.ps1` in an empty folder, and package it:
 
@@ -50,11 +50,12 @@ Remove the Required assignment, then assign the app as Uninstall to the same gro
 ## Good to know
 
 - Installing isn't updating. An app that's already there stays at its version.
-- A copy that someone installed only for themselves doesn't count. The script adds one for everyone, so that person may see the app twice.
+- A copy that someone installed only for themselves counts as there, if the app has an `Own` line. The script leaves it alone. Without the `Own` line, a person's own Chrome disappears: in our test it removed itself once Chrome was there for everyone, and after the uninstall that person had no Chrome. Other people on that PC don't get the app, so take the `Own` lines out for shared PCs.
+- Your app updates may not reach a person's own copy. The log names it, so you know where to look.
 - Uninstalling PowerToys leaves a small Windows package behind, `Microsoft.PowerToys.SparseApp`. The program itself is gone.
 - If one app fails, Intune shows the whole app as failed. The log names the one that's missing.
 - You're accepting each app's license terms for your organization, so read them first.
 
 ## AI disclosure
 
-These scripts and instructions were written with AI. We tested them through Microsoft Intune on a Cloud PC. Please read each script, and check important steps in Microsoft's documentation, before you use it at work.
+These scripts and instructions were written with AI. We tested them through Microsoft Intune on a Cloud PC. The `Own` lines are newer: we tested those on a Windows 11 PC, started as System like Intune does, but not through Intune. Please read each script, and check important steps in Microsoft's documentation, before you use it at work.

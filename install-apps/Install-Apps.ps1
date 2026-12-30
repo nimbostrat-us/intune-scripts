@@ -4,17 +4,21 @@ Installs a list of apps for everyone on the PC. Runs as an Intune Win32 app with
 
 Edit the $Apps list here, then paste the same list into Detect-Apps.ps1.
   Id    the exact winget ID. Find it with: winget search <name>
-  File  a file that exists only after the app is installed
+  File  a file that exists only after the app is installed for everyone
+  Own   only for apps that a person can install just for themselves: the same file in that person's folder.
+        The * stands for every person on the PC.
 
-Apps that are already there are left alone. The apps this script adds are written to
+Apps that are already there are left alone, also when a person installed one just for themselves. The apps this script adds are written to
 C:\ProgramData\InstallApps\added.txt, so Uninstall-Apps.ps1 can remove those and nothing else.
 
 Exit codes: 0 = every app is there. 1 = at least one is missing. 1618 = winget isn't ready, so Intune tries again.
 #>
 $Apps = @(
     @{ Id = '7zip.7zip';           File = 'C:\Program Files\7-Zip\7zFM.exe' }
-    @{ Id = 'Google.Chrome';       File = 'C:\Program Files\Google\Chrome\Application\chrome.exe' }
-    @{ Id = 'Microsoft.PowerToys'; File = 'C:\Program Files\PowerToys\PowerToys.exe' }
+    @{ Id = 'Google.Chrome';       File = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+       Own = 'C:\Users\*\AppData\Local\Google\Chrome\Application\chrome.exe' }
+    @{ Id = 'Microsoft.PowerToys'; File = 'C:\Program Files\PowerToys\PowerToys.exe'
+       Own = 'C:\Users\*\AppData\Local\PowerToys\PowerToys.exe' }
     @{ Id = 'Notepad++.Notepad++'; File = 'C:\Program Files\Notepad++\notepad++.exe' }
     @{ Id = 'VideoLAN.VLC';        File = 'C:\Program Files\VideoLAN\VLC\vlc.exe' }
 )
@@ -55,6 +59,10 @@ foreach ($App in $Apps) {
         Write-Output "$($App.Id): already there"
         continue
     }
+    if ($App.Own -and (Test-Path $App.Own)) {
+        Write-Output "$($App.Id): somebody's own copy, left alone"
+        continue
+    }
     Write-Output "$($App.Id): installing"
     & $Winget install --id $App.Id --exact --source winget --scope machine --silent `
         --accept-package-agreements --accept-source-agreements --disable-interactivity
@@ -62,7 +70,7 @@ foreach ($App in $Apps) {
     if (Test-Path $App.File) { Add-Content -Path $Added -Value $App.Id }
 }
 
-$Missing = @($Apps | Where-Object { -not (Test-Path $_.File) } | ForEach-Object { $_.Id })
+$Missing = @($Apps | Where-Object { -not (Test-Path $_.File) -and -not ($_.Own -and (Test-Path $_.Own)) } | ForEach-Object { $_.Id })
 if ($Missing.Count -gt 0) {
     Write-Output "Missing: $($Missing -join ', ')"
     Stop-Transcript | Out-Null
